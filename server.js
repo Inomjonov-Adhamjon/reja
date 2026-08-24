@@ -19,13 +19,15 @@ app.set("view engine", "ejs");
 
 // 4-bosqich: routing code
 // for routers
-app.get("/hello", function (req, res) {
-    res.end("<h1>hello world by Adam</h1>");
-});
-app.get("/gift", function (req, res) {
-    res.end("<h2>gifts page</h2>");
-});
+app.post("/create-item", (req, res) => {
+    console.log(req.body);
+    res.json({test: "success"})
+})
 
+
+app.get('/', function (req, res) {
+    res.render("harid");
+});
 
 const server = http.createServer(app);
 let PORT = 3000;
