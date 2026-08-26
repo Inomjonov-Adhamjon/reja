@@ -1,7 +1,19 @@
 console.log('web serverni boshlash');
 const express = require("express");
+const res = require("express/lib/response");
 const app = express();
-const http = require("http")
+const http = require("http");
+const fs = require("fs");
+
+
+let user;
+fs.readFile("database/user.json", "utf-8", (err, data) => {
+    if(err) {
+        console.log("ERROR:", err);
+    } else {
+        user = JSON.parse(data);
+    }
+})
 
 // 1-bosqich:  Kirish code
 
@@ -40,6 +52,11 @@ app.post("/create-item", (req, res) => {
 //  8 res.render("harid") — views/harid.ejs faylini HTMLga aylantirib browserga yuboradi. 
 app.get('/', function (req, res) {
     res.render("harid");
+});
+
+// portfolio
+app.get('/author', (req, res) => {
+    res.render("author", { user: user });
 });
 
 // 9 server.listen() — serverni ishga tushiradi va belgilangan portda request kutadi.

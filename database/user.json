@@ -1,0 +1,34 @@
+{
+"name": "'Adam",
+"profession": "Software Engineer",
+"age": 20,
+"residence": "S.Korea",
+"adress": "S. Korea, Busan",
+"languages": ["Uzbek", "Korean", "English"],
+"skills": ["Html", "Css", "Js", "NodeJS", "Python"],
+"extra_skills": ["Bootstrap, Materialize", "Styling, Sass", "Django, Flask", "GIT Knowledge"],
+  "work_place": "IT Company",
+  "service_des": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.",
+  "about_me": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et volutpat feugiat placerat lobortis. Nataque aliquam in egestas sed.",
+  "city": "Denau",
+  "title": ["Flower", "Seedlings", "Gardener", "Old", "New"],
+  "flower_desc": [
+    "What is a Flower?",
+    "What is a Seedling?",
+    "Who is a Gardener?"
+  ],
+  "flower_name": [
+    "Tulip",
+    "Daffodil",
+    "Poppy",
+    "Sunflower",
+    "Bluebell",
+    "Rose",
+    "Snowdrop",
+    "Cherry Blossom"
+  ],
+  "flower_price": ["15$", "25$", "12$", "20$", "35$", "30$", "22$", "19$"],
+  "famous_words": ["The world is beautiful with flowers."],
+  "famous_name": ["Steve Jobs"]
+ 
+}
