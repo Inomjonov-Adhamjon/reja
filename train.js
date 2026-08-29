@@ -1,5 +1,26 @@
+// Task A 
+// 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi
+// parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
+// MASALAN countLetter("e", "engineer") 3ni return qiladi.
 
-console.log("jackma maslahatlari");
+// masalaning yechimi yechim:
+function countLetter(letter, word) {
+    let count = 0;
+    for(let i = 0; i < word.length; i++){
+        if(word[i] === letter) {
+            count++;
+        }
+    }
+    return count
+};
+
+const result = countLetter("s", "success");
+console.log("natija:", result);
+
+
+
+
+// console.log("jackma maslahatlari");
 const list = [
     "yaxshi talaba boling", // 0-20
     "togri boshliq tanlang va kop hato qiling", // 20-30
@@ -11,21 +32,21 @@ const list = [
 
 // ASYNC functions 
 // async function ni ichida core modules ishlamaydi
-async function maslahatBer (a) {
-    if (typeof a !== 'number') throw new Error("Insert a number", null);
-    else if (a <= 20) return list[0]
-    else if (a > 20 && a <= 30) return list[1]
-    else if (a > 30 && a <= 40) return list[2]
-    else if (a > 40 && a <= 50) return list[3]
-    else if (a > 50 && a <= 60) return list[4]
-    else {
-        return new Promise((resolve, reject) => {
-        setTimeout(() => {
-           resolve(list[5])
-        }, 5000)
-        });
-    }
-}
+// async function maslahatBer (a) {
+//     if (typeof a !== 'number') throw new Error("Insert a number", null);
+//     else if (a <= 20) return list[0]
+//     else if (a > 20 && a <= 30) return list[1]
+//     else if (a > 30 && a <= 40) return list[2]
+//     else if (a > 40 && a <= 50) return list[3]
+//     else if (a > 50 && a <= 60) return list[4]
+//     else {
+//         return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//            resolve(list[5])
+//         }, 5000)
+//         });
+//     }
+// }
 
 //  calling via then & catch
 // console.log("passed here 0");
@@ -37,41 +58,41 @@ async function maslahatBer (a) {
 // console.log("passed here 0");
 
 // calling via async await
-async function run() {
-    let javob = await maslahatBer(65);
-    console.log(javob)
-    javob = await maslahatBer(32);
-    console.log(javob)
-    javob = await maslahatBer(41); 
-    console.log(javob)
-}
-run()
+// async function run() {
+//     let javob = await maslahatBer(65);
+//     console.log(javob)
+//     javob = await maslahatBer(32);
+//     console.log(javob)
+//     javob = await maslahatBer(41); 
+//     console.log(javob)
+// }
+// run()
 
 
 // NodeJS event loop and Callback functions
 
 // callbackning birinchi qismi errorga tegishli
 // ikkinchi qismi esa biz qaytarmoqchi bolgan dataga tegishli
-function maslahatBer2  (a, callback) {
-    if (typeof a !== 'number') callback("Insert a number", null);
-    else if (a <= 20) callback(null, list[0]);
-    else if (a > 20 && a <= 30) callback(null, list[1]);
-    else if (a > 30 && a <= 40) callback(null, list[2]);
-    else if (a > 40 && a <= 50) callback(null, list[3]);
-    else if (a > 50 && a <= 60) callback(null, list[4]);
-    else {
-        setInterval(() => {
-            callback(null, list[5])
-        }, 1000)
-    }
-}
+// function maslahatBer2  (a, callback) {
+//     if (typeof a !== 'number') callback("Insert a number", null);
+//     else if (a <= 20) callback(null, list[0]);
+//     else if (a > 20 && a <= 30) callback(null, list[1]);
+//     else if (a > 30 && a <= 40) callback(null, list[2]);
+//     else if (a > 40 && a <= 50) callback(null, list[3]);
+//     else if (a > 50 && a <= 60) callback(null, list[4]);
+//     else {
+//         setInterval(() => {
+//             callback(null, list[5])
+//         }, 1000)
+//     }
+// }
 
 
-console.log("passed here 0");
-maslahatBer2(75, (err, data) => {
-    if (err) console.log("error", err);
-    else {
-        console.log("javob:", data);
-    }
-});
-console.log("passed here 1");
+// console.log("passed here 0");
+// maslahatBer2(75, (err, data) => {
+//     if (err) console.log("error", err);
+//     else {
+//         console.log("javob:", data);
+//     }
+// });
+// console.log("passed here 1");
