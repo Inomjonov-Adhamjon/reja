@@ -39,12 +39,12 @@ app.post("/create-item", (req, res) => {
 //  7 app.get() — browser sahifani ochganda keladigan GET requestni qabul qiladi.
 //  8 res.render("harid") — views/harid.ejs faylini HTMLga aylantirib browserga yuboradi. 
 app.get('/', function (req, res) {
-    res.render("harid");
+    res.render("rejalar");
 });
 
 // 9 server.listen() — serverni ishga tushiradi va belgilangan portda request kutadi.
 const server = http.createServer(app);  //Node.js HTTP server yaratadi va barcha requestlarni Express appga topshiradi. Express’da soddaroq variant ham bor
 let PORT = 3000;
 server.listen(PORT, function() {
-    console.log(`server is running on ${PORT}`);
+    console.log(`server is running on ${PORT}, http://localhost:${PORT}`);
 }) 

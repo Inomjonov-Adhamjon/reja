@@ -4,20 +4,24 @@
 // MASALAN countLetter("e", "engineer") 3ni return qiladi.
 
 // masalaning yechimi yechim:
-function countLetter(letter, word) {
-    let count = 0;
-    for(let i = 0; i < word.length; i++){
-        if(word[i] === letter) {
-            count++;
-        }
-    }
-    return count
-};
+// function countLetter(letter, word) {
+//     let count = 0;
+//     for(let i = 0; i < word.length; i++){
+//         if(word[i] === letter) {
+//             count++;
+//         }
+//     }
+//     return count
+// };
 
-const result = countLetter("s", "success");
-console.log("natija:", result);
+// const result = countLetter("s", "success");
+// console.log("natija:", result);
 
-
+// function count (letter, word) {
+// let search = word.split(letter).length -1
+// console.log(`The word "${word}" contains ${search} "${letter}"s`);
+// }
+// count('e', 'enginneer');
 
 
 // console.log("jackma maslahatlari");
