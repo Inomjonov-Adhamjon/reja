@@ -11,7 +11,7 @@ mongodb.connect(connectionString, {
     if (err) {
         console.log("error to connection to mongo db", err)
     } else {
-        
+        console.log("====================================")
         console.log("mongodb connection succed");
         module.exports = client;
 

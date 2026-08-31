@@ -1,3 +1,27 @@
+//Task B
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, 
+// hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+
+// yechim: for loop string ni aylanib chiqadi, 
+// if conditioni agar string ni index valuesi
+// 0 ga >= bolsa , 9 dan <= bolsa countga qoshib boradi
+// 
+function countDigits(string) {
+    let count = 0;
+    for(let i = 0; i < string.length; i++){
+        if(string[i] >= "0" && string[i] <= "9") {
+            count++;
+        }
+    }
+    return count
+};
+
+const result = countDigits("ad2a54y79wet0sfgb9");
+console.log("natija:", result);
+
+
+
+
 // Task A 
 // 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi
 // parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
