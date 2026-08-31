@@ -35,14 +35,34 @@ app.set("view engine", "ejs");  // Bu Express’ga .ejs fayllarni template sifat
 //   5 req.body — form yoki JSON orqali yuborilgan data.
 //   6 res.json(...) — clientga JSON formatida javob yuboradi.
 app.post("/create-item", (req, res) => {
+    console.log("user entered /create-item")
     console.log(req.body);
-    res.json({test: "success"})
-})
+    const new_reja = req.body.reja;
+    db.collection("plans").insertOne({reja: new_reja}, (err, data) => {
+        if (err) {
+            console.log(err)
+            res.end("something went wrong");
+        } else {
+            res.end("succesfully added")
+        }
+    });
+});
 
 //  7 app.get() — browser sahifani ochganda keladigan GET requestni qabul qiladi.
 //  8 res.render("harid") — views/harid.ejs faylini HTMLga aylantirib browserga yuboradi. 
 app.get('/', function (req, res) {
-    res.render("rejalar");
+    console.log("user entered /")
+    db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("something went wrong");
+        } else {
+            console.log(data);
+            res.render("rejalar", { items: data });
+        }
+    });
 });
 
 module.exports = app;
