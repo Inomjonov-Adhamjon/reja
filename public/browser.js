@@ -33,4 +33,26 @@ document
             .catch((errr) => {
                 console.log("iltimos qaytadan harakat qiling")
             } )
-    })
+    });
+
+    document.addEventListener("click", function (e) {
+        // delete op
+        if (e.target.classList.contains("delete-me")) {
+            if (confirm("aniq ochirmoqchimisiz")) {
+                axios
+                .post("/delete-item", {id: e.target.getAttribute("data-id")})
+                .then((response) => {
+                    console.log(response.data)
+                    e.target.parentElement.parentElement.remove();
+                })
+                .catch((err) => {
+                    alert("please try again")
+                });
+            }
+        }
+        // edit op
+        if (e.target.classList.contains("edit-me")) {
+            alert("edit")
+        }
+
+    });

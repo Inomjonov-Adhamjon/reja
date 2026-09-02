@@ -1,3 +1,73 @@
+// Task C
+// Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, 
+// hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. 
+// Har bir method ishga tushgan vaqt ham log qilinsin.
+//MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 
+// 5ta lagmon va 2ta cola mavjud! shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() 
+// return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+
+// yechim:
+class shop {
+    constructor(non, lagmon, cola) {
+        this.non = non;
+        this.lagmon = lagmon;
+        this.cola = cola;
+    }
+
+    time() {
+        const now = new Date();
+        console.log(`${now.getHours()}:${now.getMinutes()}`);
+    }
+
+    qoldiq () {
+        this.time()
+        console.log(`Hozirda ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola mavjud`);
+    }
+    sotish (product, sotish) {
+        this.time()
+        // 1 - usul
+        // if (product == "non") {
+        //     this.non -= sotish
+        // }
+        // else if (product == "lagmon") {
+        //     this.lagmon -= sotish
+        // }
+        // else if (product == "cola") {
+        //     this.cola -= sotish
+        // } else {
+        //     console.log("malumot kiritishda xato")
+        // }
+        // 2 - usul
+        if (this[product] !== undefined) {
+            this[product] -= sotish;
+            console.log(`${sotish} dona ${[product]} sotildi`);
+        } else {
+            console.log("malumot kiritishda xato")
+        }
+    };
+
+    qabul (product, qabul) {
+        this.time()
+        if (this[product] !== undefined) {
+            this[product] += qabul;
+            console.log(`${qabul} dona ${[product]} qo'shildi`);
+
+        } else {
+            console.log("malumot kiritishda xato")
+        }
+    };
+};
+
+
+const myShop = new shop(4, 5, 6)
+myShop.qoldiq();
+myShop.sotish("non", 2);
+myShop.sotish("lagmon", 3);
+myShop.qabul("cola", 100)
+myShop.qoldiq();
+
+
 //Task B
 // Shunday function tuzing, u 1ta string parametrga ega bolsin, 
 // hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
@@ -6,18 +76,18 @@
 // if conditioni agar string ni index valuesi
 // 0 ga >= bolsa , 9 dan <= bolsa countga qoshib boradi
 // 
-function countDigits(string) {
-    let count = 0;
-    for(let i = 0; i < string.length; i++){
-        if(string[i] >= "0" && string[i] <= "9") {
-            count++;
-        }
-    }
-    return count
-};
+// function countDigits(string) {
+//     let count = 0;
+//     for(let i = 0; i < string.length; i++){
+//         if(string[i] >= "0" && string[i] <= "9") {
+//             count++;
+//         }
+//     }
+//     return count
+// };
 
-const result = countDigits("ad2a54y79wet0sfgb9");
-console.log("natija:", result);
+// const result = countDigits("ad2a54y79wet0sfgb9");
+// console.log("natija:", result);
 
 
 
