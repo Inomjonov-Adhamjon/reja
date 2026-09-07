@@ -1,3 +1,50 @@
+// Task D
+// Shunday function tuzing, 
+// u 2ta string parametr ega bolsin, 
+// hamda agar har ikkala string bir hil harflardan iborat bolsa 
+// true aks holda false qaytarsin.
+
+function checkContent(str1, str2) {
+    if (str1.length !== str2.length) {
+        return false;
+    };
+    newStr1 = str1.split("").sort().join("");
+    newStr2 = str2.split("").sort().join("");
+    if(newStr1 === newStr2) {
+        return true
+    } else {
+        return false
+    }
+}
+console.log(checkContent("mitgroup", "gmtiprou"));
+
+
+// uzunroq yechim
+// function checkContent(str1, str2) {
+//     for (let i = 0; i < str1.length; i++) {
+//         let count1 = 0;
+//         let count2 = 0;
+
+//         for(let j = 0; j < str1.length; j++) {
+//             if (str1[i] === str1[j]) {
+//                 count1++
+//             }
+//             if(str1[i] === str2[j]) {
+//                 count2++
+//             }
+//         }
+//         if(count1 !== count2) {
+//             return false
+//         }
+//     }
+//     return true
+// }
+
+// const result = checkContent("app", "app");
+// console.log(result)
+
+
+
 // Task C
 // Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, 
 // hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. 
@@ -8,24 +55,24 @@
 
 
 // yechim:
-class shop {
-    constructor(non, lagmon, cola) {
-        this.non = non;
-        this.lagmon = lagmon;
-        this.cola = cola;
-    }
+// class shop {
+//     constructor(non, lagmon, cola) {
+//         this.non = non;
+//         this.lagmon = lagmon;
+//         this.cola = cola;
+//     }
 
-    time() {
-        const now = new Date();
-        console.log(`${now.getHours()}:${now.getMinutes()}`);
-    }
+//     time() {
+//         const now = new Date();
+//         console.log(`${now.getHours()}:${now.getMinutes()}`);
+//     }
 
-    qoldiq () {
-        this.time()
-        console.log(`Hozirda ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola mavjud`);
-    }
-    sotish (product, sotish) {
-        this.time()
+//     qoldiq () {
+//         this.time()
+//         console.log(`Hozirda ${this.non} ta non, ${this.lagmon} ta lagmon va ${this.cola} ta cola mavjud`);
+//     }
+//     sotish (product, sotish) {
+//         this.time()
         // 1 - usul
         // if (product == "non") {
         //     this.non -= sotish
@@ -39,33 +86,33 @@ class shop {
         //     console.log("malumot kiritishda xato")
         // }
         // 2 - usul
-        if (this[product] !== undefined) {
-            this[product] -= sotish;
-            console.log(`${sotish} dona ${[product]} sotildi`);
-        } else {
-            console.log("malumot kiritishda xato")
-        }
-    };
+//         if (this[product] !== undefined) {
+//             this[product] -= sotish;
+//             console.log(`${sotish} dona ${[product]} sotildi`);
+//         } else {
+//             console.log("malumot kiritishda xato")
+//         }
+//     };
 
-    qabul (product, qabul) {
-        this.time()
-        if (this[product] !== undefined) {
-            this[product] += qabul;
-            console.log(`${qabul} dona ${[product]} qo'shildi`);
+//     qabul (product, qabul) {
+//         this.time()
+//         if (this[product] !== undefined) {
+//             this[product] += qabul;
+//             console.log(`${qabul} dona ${[product]} qo'shildi`);
 
-        } else {
-            console.log("malumot kiritishda xato")
-        }
-    };
-};
+//         } else {
+//             console.log("malumot kiritishda xato")
+//         }
+//     };
+// };
 
 
-const myShop = new shop(4, 5, 6)
-myShop.qoldiq();
-myShop.sotish("non", 2);
-myShop.sotish("lagmon", 3);
-myShop.qabul("cola", 100)
-myShop.qoldiq();
+// const myShop = new shop(4, 5, 6)
+// myShop.qoldiq();
+// myShop.sotish("non", 2);
+// myShop.sotish("lagmon", 3);
+// myShop.qabul("cola", 100)
+// myShop.qoldiq();
 
 
 //Task B

@@ -8,7 +8,7 @@ function itemTemplate (item) {
         <span class="item-text">${item.reja}</span>
         <div>
             <button data-id="${item._id}" class="edit-me btn btn-secondary btn-sm me-1">
-                Ogartirish
+                O'zgartirish
             </button>
             <button data-id="${item._id}" class="delete-me btn btn-danger btn-sm">Ochirish</button>
         </div>
@@ -52,7 +52,38 @@ document
         }
         // edit op
         if (e.target.classList.contains("edit-me")) {
-            alert("edit")
+            let userInput = prompt(
+                "O'zgartirishni kiriting", 
+                e.target.parentElement.parentElement.querySelector(".item-text").innerHTML
+            );
+            if(userInput) {
+                axios
+                .post("/edit-item", {
+                    id: e.target.getAttribute("data-id"),
+                    new_input: userInput,
+                })
+                .then((response) => {
+                    e.target.parentElement.parentElement.querySelector(
+                        ".item-text",
+                    ).innerHTML = userInput;
+
+                })
+                .catch(err => {
+                    console.log("iltimos qaytadan harakat qiling")
+                })
+            }
         }
 
     });
+
+    document.getElementById("clean-all").addEventListener("click", function () {
+        axios
+        .post("/delete-all", {delete_all: true})
+        .then((response) => {
+            alert(response.data.state);
+            document.location.reload();
+        })
+        .catch((err) => {
+            console.log("o'chirilmadi")
+        }) 
+    })
